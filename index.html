@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>House of YK — Hand-Embroidered Heirlooms & Custom Gifts</title>
+  <meta name="description" content="Hand embroidery, home décor and personalised gifts — stitched slowly, by hand, for the moments you want to keep." />
+  <meta name="theme-color" content="#2a1d16" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%236e1a17'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-style='italic' font-size='26' fill='%23f0d9a8' text-anchor='middle'%3EYK%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <svg class="seal" viewBox="0 0 200 200" width="150" height="150">
+        <defs>
+          <radialGradient id="sealGrad" cx="40%" cy="35%" r="70%">
+            <stop offset="0%" stop-color="#9c2f2a"/>
+            <stop offset="60%" stop-color="#6e1a17"/>
+            <stop offset="100%" stop-color="#3e0d0b"/>
+          </radialGradient>
+        </defs>
+        <path class="seal__blob" d="M100 14c14 0 18 9 30 12s22-2 30 8 2 20 8 31 16 16 14 30-14 15-16 27 6 22-4 31-21 3-32 9-14 18-30 18-18-12-30-17-23 1-32-9 0-20-5-31-16-16-15-30 13-15 16-27-6-22 4-31 21-2 31-8S86 14 100 14z" fill="url(#sealGrad)"/>
+        <circle class="seal__ring" cx="100" cy="100" r="58" fill="none" stroke="#e8c98f" stroke-width="1.2" stroke-dasharray="2 4"/>
+        <text class="seal__k" x="100" y="120" text-anchor="middle">YK</text>
+      </svg>
+      <svg class="thread-line" viewBox="0 0 400 60" preserveAspectRatio="none">
+        <path d="M0 30 C 60 0, 100 60, 160 30 S 260 0, 320 30 S 380 50, 400 30" fill="none" stroke="#b08d57" stroke-width="1.4" stroke-dasharray="6 5"/>
+      </svg>
+      <p class="preloader__text">Stitching your experience<span>…</span></p>
+    </div>
+    <div class="curtain curtain--l"></div>
+    <div class="curtain curtain--r"></div>
+  </div>
+
+  <!-- grain + dust overlays -->
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="dust" class="dust" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><b class="cursor__label">View</b></span></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <a href="#top" class="logo" aria-label="House of YK home">
+      <span class="logo__mark">YK</span>
+      <span class="logo__text">House of YK<em>Art &amp; Craft</em></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#story">Our Story</a>
+      <a href="#collections">Collections</a>
+      <a href="#shop">Shop</a>
+      <a href="#bespoke">Bespoke</a>
+      <a href="#atelier">The Atelier</a>
+    </nav>
+    <div class="header__actions">
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- mobile menu -->
+  <div class="mmenu" id="mmenu">
+    <div class="mmenu__inner">
+      <a href="#story" style="--i:0">Our Story</a>
+      <a href="#collections" style="--i:1">Collections</a>
+      <a href="#shop" style="--i:2">Shop</a>
+      <a href="#bespoke" style="--i:3">Bespoke</a>
+      <a href="#atelier" style="--i:4">The Atelier</a>
+      <p class="mmenu__foot script">made slowly, by hand</p>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <svg class="hero__frame" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+        <rect class="draw" x="18" y="18" width="964" height="664" fill="none" stroke="#b08d57" stroke-width="1"/>
+        <rect class="draw" x="30" y="30" width="940" height="640" fill="none" stroke="#b08d57" stroke-width=".5"/>
+      </svg>
+      <div class="hero__corners" aria-hidden="true">
+        <svg class="corner c-tl" viewBox="0 0 120 120"><path class="draw" d="M4 116V40C4 20 20 4 40 4h76M16 116V48c0-18 14-32 32-32h68M30 60c10 0 18-8 18-18M60 30c0 10-8 18-18 18" fill="none" stroke="#b08d57" stroke-width="1.2"/><circle cx="42" cy="42" r="4" fill="#b08d57"/></svg>
+        <svg class="corner c-tr" viewBox="0 0 120 120"><path class="draw" d="M4 116V40C4 20 20 4 40 4h76M16 116V48c0-18 14-32 32-32h68M30 60c10 0 18-8 18-18M60 30c0 10-8 18-18 18" fill="none" stroke="#b08d57" stroke-width="1.2"/><circle cx="42" cy="42" r="4" fill="#b08d57"/></svg>
+        <svg class="corner c-bl" viewBox="0 0 120 120"><path class="draw" d="M4 116V40C4 20 20 4 40 4h76M16 116V48c0-18 14-32 32-32h68M30 60c10 0 18-8 18-18M60 30c0 10-8 18-18 18" fill="none" stroke="#b08d57" stroke-width="1.2"/><circle cx="42" cy="42" r="4" fill="#b08d57"/></svg>
+        <svg class="corner c-br" viewBox="0 0 120 120"><path class="draw" d="M4 116V40C4 20 20 4 40 4h76M16 116V48c0-18 14-32 32-32h68M30 60c10 0 18-8 18-18M60 30c0 10-8 18-18 18" fill="none" stroke="#b08d57" stroke-width="1.2"/><circle cx="42" cy="42" r="4" fill="#b08d57"/></svg>
+      </div>
+
+      <div class="hero__content">
+        <p class="eyebrow hero-in" style="--d:.2s"><span class="line"></span>Est. 2019 &nbsp;·&nbsp; Hand-stitched in India<span class="line"></span></p>
+        <h1 class="hero__title">
+          <span class="split" data-split>Heirlooms,</span>
+          <span class="split script" data-split>stitched slowly</span>
+          <span class="split" data-split>by hand.</span>
+        </h1>
+        <p class="hero__sub hero-in" style="--d:1.6s">Embroidered hoops, home décor and gifts personalised with the names and dates that matter — each one made to outlive the moment it celebrates.</p>
+        <div class="hero__cta hero-in" style="--d:1.85s">
+          <a href="#shop" class="btn btn--gold magnetic"><span>Explore the Collection</span></a>
+          <a href="#bespoke" class="btn btn--ghost magnetic"><span>Commission a Piece</span></a>
+        </div>
+      </div>
+
+      <!-- animated embroidery hoop -->
+      <div class="hero__hoop parallax" data-speed="0.12" aria-hidden="true">
+        <svg viewBox="0 0 400 400" class="hoop">
+          <defs>
+            <radialGradient id="linen" cx="50%" cy="45%" r="60%">
+              <stop offset="0%" stop-color="#f7eedd"/><stop offset="100%" stop-color="#e6d4b4"/>
+            </radialGradient>
+            <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse">
+              <path d="M0 3h6M3 0v6" stroke="#d6c19c" stroke-width=".35"/>
+            </pattern>
+            <linearGradient id="wood" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#c49a64"/><stop offset=".5" stop-color="#8a5a2f"/><stop offset="1" stop-color="#b7864f"/>
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="168" fill="url(#linen)"/>
+          <circle cx="200" cy="200" r="168" fill="url(#weave)"/>
+          <g class="stitch-art" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <!-- stem -->
+            <path class="st" style="--len:420;--d:2.0s" d="M200 330 C 195 280, 210 240, 198 190 S 190 120, 205 95" stroke="#4f6b3a" stroke-width="3"/>
+            <path class="st" style="--len:160;--d:2.4s" d="M199 260 C 170 250, 150 230, 140 205" stroke="#4f6b3a" stroke-width="2.4"/>
+            <path class="st" style="--len:160;--d:2.6s" d="M203 230 C 235 222, 255 200, 262 178" stroke="#4f6b3a" stroke-width="2.4"/>
+            <!-- leaves -->
+            <path class="st" style="--len:200;--d:2.8s" d="M168 290 C 140 285, 128 265, 130 250 C 150 252, 165 268, 168 290 Z" stroke="#5f7d45" stroke-width="2"/>
+            <path class="st" style="--len:200;--d:3.0s" d="M228 300 C 256 296, 270 276, 268 260 C 248 262, 232 278, 228 300 Z" stroke="#5f7d45" stroke-width="2"/>
+            <path class="st" style="--len:200;--d:3.1s" d="M196 160 C 172 150, 166 130, 170 116 C 188 122, 198 140, 196 160 Z" stroke="#5f7d45" stroke-width="2"/>
+            <!-- rose top -->
+            <path class="st" style="--len:300;--d:3.3s" d="M205 95 c -22 -2 -30 -22 -18 -34 c 10 -10 30 -8 36 6 c 6 14 -4 28 -18 28 z" stroke="#8e2b2b" stroke-width="3"/>
+            <path class="st" style="--len:200;--d:3.5s" d="M206 85 c -10 0 -14 -10 -8 -16 c 6 -6 16 -2 16 6 c 0 6 -4 10 -8 10" stroke="#b4473f" stroke-width="2.4"/>
+            <!-- left flower -->
+            <g class="st-group" style="--d:3.7s">
+              <circle cx="138" cy="200" r="16" stroke="#c4793b" stroke-width="2.6" class="st" style="--len:110;--d:3.7s"/>
+              <path class="st" style="--len:240;--d:3.8s" d="M138 178 l0 -10 M138 222 l0 10 M116 200 l-10 0 M160 200 l10 0 M122 184 l-7 -7 M154 216 l7 7 M154 184 l7 -7 M122 216 l-7 7" stroke="#d69b55" stroke-width="2.2"/>
+              <circle cx="138" cy="200" r="5" fill="#8e2b2b" class="pop" style="--d:4.2s"/>
+            </g>
+            <!-- right flower -->
+            <g>
+              <path class="st" style="--len:340;--d:4.0s" d="M264 176 c -14 -16 -4 -34 10 -30 c 4 -14 26 -12 26 4 c 14 4 12 26 -4 28 c -2 14 -24 14 -28 0 c -14 2 -18 -14 -4 -2 z" stroke="#b0566f" stroke-width="2.4"/>
+              <circle cx="280" cy="166" r="5" fill="#e3b04b" class="pop" style="--d:4.5s"/>
+            </g>
+            <!-- french knots -->
+            <g class="knots">
+              <circle cx="176" cy="110" r="3.2" fill="#e3b04b" class="pop" style="--d:4.6s"/>
+              <circle cx="230" cy="120" r="3.2" fill="#e3b04b" class="pop" style="--d:4.7s"/>
+              <circle cx="240" cy="250" r="3.2" fill="#b0566f" class="pop" style="--d:4.8s"/>
+              <circle cx="160" cy="240" r="3.2" fill="#b0566f" class="pop" style="--d:4.9s"/>
+              <circle cx="250" cy="215" r="2.6" fill="#8e2b2b" class="pop" style="--d:5.0s"/>
+              <circle cx="150" cy="160" r="2.6" fill="#8e2b2b" class="pop" style="--d:5.1s"/>
+            </g>
+            <!-- running stitch circle -->
+            <circle class="st" style="--len:900;--d:5.0s" cx="200" cy="200" r="140" stroke="#8e2b2b" stroke-width="1.6" stroke-dasharray="6 7"/>
+          </g>
+          <!-- hoop rings -->
+          <circle cx="200" cy="200" r="172" fill="none" stroke="url(#wood)" stroke-width="14"/>
+          <circle cx="200" cy="200" r="181" fill="none" stroke="url(#wood)" stroke-width="6" opacity=".8"/>
+          <rect x="186" y="6" width="28" height="22" rx="4" fill="#8a5a2f"/>
+          <rect x="192" y="0" width="16" height="10" rx="3" fill="#c9a36b"/>
+        </svg>
+        <!-- needle following thread -->
+        <svg class="needle-thread" viewBox="0 0 500 300" aria-hidden="true">
+          <defs><linearGradient id="hnSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f3ee"/><stop offset="1" stop-color="#85878a"/></linearGradient></defs>
+          <path id="threadPath" d="M10 280 C 120 260, 160 160, 260 170 S 420 80, 470 20" fill="none" stroke="#8e2b2b" stroke-width="1.4" class="thread-anim"/>
+          <g id="heroNeedle" opacity="0"><path d="M-46 -1.8 L-5 -1.3 L0 0 L-5 1.3 L-46 1.8 Q-49 0 -46 -1.8 Z" fill="url(#hnSteel)" stroke="#6d6f71" stroke-width=".4"/><ellipse cx="-40" cy="0" rx="4" ry=".8" fill="#2a1d16"/></g>
+        </svg>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true">
+        <span>Scroll</span>
+        <i></i>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Hand Embroidery</span><i>✦</i><span>Home Décor</span><i>✦</i><span>Personalised Gifts</span><i>✦</i><span>Wedding Keepsakes</span><i>✦</i><span>Heirloom Hoops</span><i>✦</i><span>Made to Order</span><i>✦</i>
+        <span>Hand Embroidery</span><i>✦</i><span>Home Décor</span><i>✦</i><span>Personalised Gifts</span><i>✦</i><span>Wedding Keepsakes</span><i>✦</i><span>Heirloom Hoops</span><i>✦</i><span>Made to Order</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ INTRO ============ -->
+    <section class="intro section">
+      <p class="intro__text reveal-words">
+        Every piece begins as a blank square of linen and a single thread. What it becomes — a wedding date, a grandmother's garden, a name whispered at a first meeting — is <em>entirely yours.</em>
+      </p>
+      <div class="stats">
+        <div class="stat reveal"><b data-count="12000">0</b><span>pieces stitched</span></div>
+        <div class="stat reveal" style="--d:.1s"><b data-count="38">0</b><span>artisans in our circle</span></div>
+        <div class="stat reveal" style="--d:.2s"><b data-count="4.9" data-decimal="1">0</b><span>average rating</span></div>
+      </div>
+    </section>
+
+    <!-- ============ TAPE MEASURE ============ -->
+    <div class="tape" aria-hidden="true"><div class="tape__track" id="tape"></div></div>
+
+    <!-- ============ MACHINE ROOM (scroll-driven sewing machine) ============ -->
+    <section class="machine" id="machine">
+      <div class="machine__sticky">
+        <div class="machine__copy">
+          <p class="eyebrow eyebrow--left"><span class="line"></span>The Machine Room</p>
+          <div class="mstages">
+            <div class="mstage is-on">
+              <h2 class="h2">Every stitch, <span class="script">counted.</span></h2>
+              <p>Our restored 1930s treadle machines still run the borders and foundations. Scroll to set the wheel turning.</p>
+            </div>
+            <div class="mstage">
+              <h2 class="h2">Thread meets <span class="script">linen.</span></h2>
+              <p>The pattern is traced first in water-soluble pencil, then sewn in, stitch by stitch, as the cloth feeds under the needle.</p>
+            </div>
+            <div class="mstage">
+              <h2 class="h2">Your story, <span class="script">sewn in.</span></h2>
+              <p>The machine lays the base; our artisans finish every flower, name and date by hand.</p>
+            </div>
+          </div>
+          <div class="mcounter"><b id="stitchCount">0</b><span>stitches sewn</span></div>
+        </div>
+
+        <div class="machine__stage" aria-hidden="true">
+          <svg id="machineSvg" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="mBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2e27"/><stop offset=".3" stop-color="#1f1713"/><stop offset="1" stop-color="#0e0a08"/></linearGradient>
+              <linearGradient id="mBed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1f1a"/><stop offset="1" stop-color="#120d0a"/></linearGradient>
+              <linearGradient id="mSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#85878a"/><stop offset=".45" stop-color="#f4f3ee"/><stop offset="1" stop-color="#77797c"/></linearGradient>
+              <linearGradient id="mSteelV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d8d2"/><stop offset="1" stop-color="#8a8c8e"/></linearGradient>
+              <linearGradient id="mWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a3a"/><stop offset=".15" stop-color="#7a4e28"/><stop offset="1" stop-color="#4a2f18"/></linearGradient>
+              <linearGradient id="mGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dca4"/><stop offset=".5" stop-color="#b08d57"/><stop offset="1" stop-color="#e6c88c"/></linearGradient>
+              <linearGradient id="mLinen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f1e2"/><stop offset="1" stop-color="#e9dcc2"/></linearGradient>
+              <radialGradient id="mShadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1a0f08" stop-opacity=".45"/><stop offset="1" stop-color="#1a0f08" stop-opacity="0"/></radialGradient>
+              <radialGradient id="mGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".4" stop-color="#f3d58f" stop-opacity=".7"/><stop offset="1" stop-color="#f3d58f" stop-opacity="0"/></radialGradient>
+              <pattern id="mWeave" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3h6M3 0v6" stroke="#6b4c33" stroke-opacity=".09" stroke-width=".6"/></pattern>
+              <clipPath id="sewClip" clipPathUnits="userSpaceOnUse"><rect id="sewRect" x="-2000" y="600" width="2700" height="140"/></clipPath>
+            </defs>
+
+            <!-- table -->
+            <rect x="-600" y="716" width="2600" height="140" fill="url(#mWood)"/>
+            <path d="M-600 716 H2000" stroke="#c99f69" stroke-width="2" opacity=".7"/>
+            <ellipse cx="900" cy="718" rx="520" ry="26" fill="url(#mShadow)"/>
+
+            <!-- hand wheel (behind pillar) -->
+            <g id="mWheel">
+              <circle cx="1205" cy="330" r="88" fill="none" stroke="#1a1310" stroke-width="20"/>
+              <circle cx="1205" cy="330" r="98" fill="none" stroke="url(#mGold)" stroke-width="1.6"/>
+              <circle cx="1205" cy="330" r="78" fill="none" stroke="url(#mGold)" stroke-width="1"/>
+              <g stroke="#1a1310" stroke-width="10" stroke-linecap="round">
+                <line x1="1205" y1="330" x2="1285" y2="330"/><line x1="1205" y1="330" x2="1229.7" y2="406.1"/><line x1="1205" y1="330" x2="1140.3" y2="377"/><line x1="1205" y1="330" x2="1140.3" y2="283"/><line x1="1205" y1="330" x2="1229.7" y2="253.9"/>
+              </g>
+              <circle cx="1205" cy="330" r="22" fill="#1a1310" stroke="url(#mGold)" stroke-width="1.5"/>
+              <circle cx="1205" cy="330" r="7" fill="url(#mSteel)"/>
+              <circle cx="1205" cy="242" r="4.5" fill="#e6c88c"/>
+            </g>
+
+            <!-- bed -->
+            <path d="M505 596 H1295 L1318 618 H482 Z" fill="#2c211b"/>
+            <rect x="482" y="618" width="836" height="98" fill="url(#mBed)"/>
+            <path d="M494 628 H1306" stroke="url(#mGold)" stroke-width="1.2"/>
+            <rect x="655" y="598" width="110" height="14" rx="2" fill="url(#mSteel)"/>
+            <path d="M672 605 h20 M708 605 h40" stroke="#6d6f71" stroke-width="1.5"/>
+
+            <!-- fabric (moves left) -->
+            <g id="mFabric">
+              <rect x="-2200" y="636" width="5600" height="80" fill="url(#mLinen)"/>
+              <rect x="-2200" y="636" width="5600" height="80" fill="url(#mWeave)"/>
+              <path d="M-2200 637 H3400 M-2200 715 H3400" stroke="#c9b48e" stroke-width="1.2" stroke-dasharray="2 3"/>
+              <g id="mSketch" opacity=".2" style="filter:grayscale(1)"></g>
+              <g clip-path="url(#sewClip)"><g id="mPattern"></g></g>
+            </g>
+
+            <!-- presser foot -->
+            <rect x="716" y="530" width="7" height="104" fill="url(#mSteel)"/>
+            <path d="M706 630 H742 L748 638 H706 Z" fill="#5d5f61"/>
+
+            <!-- needle bar + needle (moves) -->
+            <g id="mNeedle">
+              <rect x="694" y="500" width="12" height="88" fill="url(#mSteel)"/>
+              <rect x="689" y="582" width="22" height="11" rx="2" fill="#3a3c3e"/>
+              <path d="M698 593 H702 L701.2 628 L700 636 L698.8 628 Z" fill="url(#mSteel)"/>
+              <ellipse cx="700" cy="602" rx=".9" ry="3" fill="#2a1d16"/>
+            </g>
+
+            <!-- body: head + arm + pillar -->
+            <path d="M640 262 C640 245 650 235 668 235 L1085 235 C1135 235 1160 262 1160 305 L1160 560 C1160 582 1172 592 1196 596 L1004 596 C1028 592 1040 582 1040 560 L1040 352 C1040 336 1030 328 1012 328 L762 328 L762 528 C762 538 754 544 744 544 L656 544 C646 544 640 538 640 528 Z" fill="url(#mBody)"/>
+            <path d="M672 247 H1082 C1122 247 1144 268 1148 300" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="5" stroke-linecap="round"/>
+            <!-- gold pinstripes & filigree -->
+            <g fill="none" stroke="url(#mGold)">
+              <path d="M684 256 H1078 C1115 256 1136 276 1138 306 V556" stroke-width="1" opacity=".75"/>
+              <path d="M652 268 V524" stroke-width="1" opacity=".75"/>
+              <path d="M1052 360 V556" stroke-width="1" opacity=".75"/>
+              <path d="M772 318 C782 300 800 294 818 300 C808 306 800 312 796 320 M1038 318 C1028 300 1010 294 992 300 C1002 306 1010 312 1014 320" stroke-width="1.5"/>
+              <path d="M842 312 H968" stroke-width="1" stroke-dasharray="4 4"/>
+              <path d="M1100 352 C1084 384 1116 420 1100 456 S1084 520 1100 556" stroke-width="1.4"/>
+              <path d="M1100 392 c10 -6 18 -2 20 6 M1100 430 c-10 -6 -18 -2 -20 6 M1100 494 c10 -6 18 -2 20 6 M1100 530 c-10 -6 -18 -2 -20 6" stroke-width="1.2"/>
+            </g>
+            <text x="905" y="300" text-anchor="middle" font-family="Marcellus, serif" font-size="17" letter-spacing="6" fill="#e6c88c">HOUSE OF YK</text>
+            <text x="905" y="282" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="20" fill="#e6c88c" opacity=".85">est. 2019</text>
+
+            <!-- faceplate on head -->
+            <rect x="650" y="392" width="102" height="140" rx="12" fill="url(#mSteelV)"/>
+            <g fill="none" stroke="#6d6f71" stroke-width="1.4">
+              <rect x="658" y="400" width="86" height="124" rx="8"/>
+              <path d="M700 412 c-22 10 -22 40 0 50 c22 10 22 40 0 50 M680 462 h40"/>
+            </g>
+            <!-- tension assembly -->
+            <circle cx="700" cy="360" r="15" fill="url(#mSteel)"/><circle cx="700" cy="360" r="6" fill="#2e2f30"/>
+            <!-- take-up lever slot + lever (moves) -->
+            <rect x="688" y="258" width="22" height="78" rx="6" fill="#090605"/>
+            <g id="mLever"><rect x="692" y="292" width="36" height="9" rx="4" fill="url(#mSteel)"/><circle cx="724" cy="296.5" r="3" fill="#2a1d16"/></g>
+
+            <!-- spool -->
+            <line x1="905" y1="236" x2="905" y2="170" stroke="url(#mSteel)" stroke-width="4"/>
+            <rect x="880" y="180" width="50" height="7" rx="2" fill="#8a5a2f"/>
+            <rect x="886" y="187" width="38" height="40" fill="#8e2b2b"/>
+            <path d="M886 195 H924 M886 203 H924 M886 211 H924 M886 219 H924" stroke="#6e1a17" stroke-width="1.2"/>
+            <rect x="880" y="227" width="50" height="7" rx="2" fill="#8a5a2f"/>
+
+            <!-- thread (updated each frame) -->
+            <polyline id="mThread" points="" fill="none" stroke="#a5332e" stroke-width="1.6" stroke-linejoin="round"/>
+
+            <!-- needle glint -->
+            <circle id="mGlint" cx="700" cy="676" r="18" fill="url(#mGlow)" opacity="0"/>
+          </svg>
+        </div>
+        <div class="machine__progress"><i id="mProg"></i></div>
+      </div>
+    </section>
+
+    <div class="seam" aria-hidden="true"><svg class="seam__btn" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#b08d57"/><circle cx="20" cy="20" r="13" fill="none" stroke="#8a6a3a" stroke-width="1.2"/><circle cx="15.5" cy="15.5" r="2.3" fill="#5a3d28"/><circle cx="24.5" cy="15.5" r="2.3" fill="#5a3d28"/><circle cx="15.5" cy="24.5" r="2.3" fill="#5a3d28"/><circle cx="24.5" cy="24.5" r="2.3" fill="#5a3d28"/><path d="M15.5 15.5 L24.5 24.5 M24.5 15.5 L15.5 24.5" stroke="#8e2b2b" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+    <!-- ============ FOUNDER JOURNEY ============ -->
+    <section class="story section" id="story">
+      <div class="section__head">
+        <p class="eyebrow reveal"><span class="line"></span>The Founder's Journey<span class="line"></span></p>
+        <h2 class="h2 reveal">From a grandmother's <span class="script">sewing tin</span> to an atelier</h2>
+      </div>
+
+      <div class="story__grid">
+        <div class="story__portrait reveal-mask">
+          <div class="portrait">
+            <svg viewBox="0 0 300 380" class="portrait__svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="sepia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6d3b0"/><stop offset="1" stop-color="#b89670"/></linearGradient>
+                <radialGradient id="vig" cx="50%" cy="45%" r="70%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3a2414" stop-opacity=".45"/></radialGradient>
+                <linearGradient id="tin" x1="0" x2="1"><stop offset="0" stop-color="#7a5a3e"/><stop offset=".5" stop-color="#b8956a"/><stop offset="1" stop-color="#6b4c33"/></linearGradient>
+              </defs>
+              <rect width="300" height="380" fill="url(#sepia)"/>
+              <path d="M0 250 H300 V380 H0Z" fill="#a8855f" opacity=".5"/>
+              <!-- tin -->
+              <ellipse cx="130" cy="300" rx="95" ry="30" fill="#5a3d28" opacity=".35"/>
+              <path d="M40 250 v40 a90 26 0 0 0 180 0 v-40" fill="url(#tin)"/>
+              <ellipse cx="130" cy="250" rx="90" ry="26" fill="#4a3324"/>
+              <ellipse cx="130" cy="250" rx="82" ry="22" fill="#6b4c33"/>
+              <!-- lid leaning -->
+              <ellipse cx="215" cy="170" rx="58" ry="78" fill="url(#tin)" transform="rotate(18 215 170)"/>
+              <ellipse cx="215" cy="170" rx="44" ry="62" fill="none" stroke="#e8d3ad" stroke-width="1.2" opacity=".6" transform="rotate(18 215 170)"/>
+              <text x="215" y="182" text-anchor="middle" font-family="Pinyon Script" font-size="34" fill="#efdcb6" opacity=".8" transform="rotate(18 215 170)">Nani</text>
+              <!-- spools -->
+              <g><rect x="70" y="208" width="30" height="40" fill="#8e5b4a"/><rect x="66" y="204" width="38" height="7" rx="2" fill="#d9c29b"/><rect x="66" y="245" width="38" height="7" rx="2" fill="#d9c29b"/></g>
+              <g><rect x="112" y="200" width="30" height="48" fill="#6f7a55"/><rect x="108" y="196" width="38" height="7" rx="2" fill="#d9c29b"/><rect x="108" y="245" width="38" height="7" rx="2" fill="#d9c29b"/></g>
+              <g><rect x="154" y="214" width="26" height="34" fill="#a7783f"/><rect x="150" y="210" width="34" height="6" rx="2" fill="#d9c29b"/><rect x="150" y="245" width="34" height="6" rx="2" fill="#d9c29b"/></g>
+              <path d="M85 208 C 60 150, 120 120, 150 90 S 210 40, 240 30" fill="none" stroke="#8e5b4a" stroke-width="1.2"/>
+              <!-- scissors -->
+              <g transform="translate(190 330) rotate(-20)" fill="none" stroke="#4a3324" stroke-width="3"><circle cx="-34" cy="-6" r="10"/><circle cx="-34" cy="14" r="10"/><path d="M-26 -2 L40 8 M-26 10 L40 2"/></g>
+              <rect width="300" height="380" fill="url(#vig)"/>
+            </svg>
+            <span class="portrait__caption script">the tin that started it</span>
+          </div>
+          <p class="story__quote">“I wanted to make things that people would one day fight over, gently, at a family dinner.”</p>
+        </div>
+
+        <div class="timeline">
+          <svg class="timeline__thread" preserveAspectRatio="none" viewBox="0 0 20 1000" aria-hidden="true">
+            <path d="M10 0 C 0 100, 20 200, 10 300 S 0 500, 10 600 S 20 800, 10 1000" fill="none" stroke="#b08d57" stroke-width="1.4" stroke-dasharray="5 5" id="tlPath"/>
+          </svg>
+          <article class="tl-item reveal">
+            <span class="tl-year">1996</span>
+            <h3>The sewing tin</h3>
+            <p>At seven, Ananya inherits her grandmother's dented biscuit tin of silk threads and learns her first stitch — a wobbly chain — on the edge of a pillowcase in Jaipur.</p>
+          </article>
+          <article class="tl-item reveal">
+            <span class="tl-year">2012</span>
+            <h3>Corporate days, midnight hoops</h3>
+            <p>A finance career by day; by night, hoops for friends' weddings. Word spreads quietly, one gifted piece at a time.</p>
+          </article>
+          <article class="tl-item reveal">
+            <span class="tl-year">2019</span>
+            <h3>House of YK is born</h3>
+            <p>She leaves the desk, opens a 200-sq-ft studio and invites three women from her neighbourhood to stitch alongside her. The first 40 orders arrive in a month.</p>
+          </article>
+          <article class="tl-item reveal">
+            <span class="tl-year">2022</span>
+            <h3>A circle of artisans</h3>
+            <p>Thirty-eight artisans across Rajasthan and Lucknow now work with House of YK — paid fairly, credited on every piece, and stitching on their own schedules.</p>
+          </article>
+          <article class="tl-item reveal">
+            <span class="tl-year">Today</span>
+            <h3>Your story, in thread</h3>
+            <p>Over twelve thousand pieces later, the promise is unchanged: nothing mass-made, everything made to be kept.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="seam" aria-hidden="true"><svg class="seam__btn" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#b08d57"/><circle cx="20" cy="20" r="13" fill="none" stroke="#8a6a3a" stroke-width="1.2"/><circle cx="15.5" cy="15.5" r="2.3" fill="#5a3d28"/><circle cx="24.5" cy="15.5" r="2.3" fill="#5a3d28"/><circle cx="15.5" cy="24.5" r="2.3" fill="#5a3d28"/><circle cx="24.5" cy="24.5" r="2.3" fill="#5a3d28"/><path d="M15.5 15.5 L24.5 24.5 M24.5 15.5 L15.5 24.5" stroke="#8e2b2b" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+    <!-- ============ COLLECTIONS ============ -->
+    <section class="collections section" id="collections">
+      <div class="section__head">
+        <p class="eyebrow reveal"><span class="line"></span>The Collections<span class="line"></span></p>
+        <h2 class="h2 reveal">Four ways to <span class="script">keep</span> a moment</h2>
+      </div>
+      <div class="cats" id="cats"><!-- injected --></div>
+    </section>
+
+    <div class="seam" aria-hidden="true"><svg class="seam__btn" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#b08d57"/><circle cx="20" cy="20" r="13" fill="none" stroke="#8a6a3a" stroke-width="1.2"/><circle cx="15.5" cy="15.5" r="2.3" fill="#5a3d28"/><circle cx="24.5" cy="15.5" r="2.3" fill="#5a3d28"/><circle cx="15.5" cy="24.5" r="2.3" fill="#5a3d28"/><circle cx="24.5" cy="24.5" r="2.3" fill="#5a3d28"/><path d="M15.5 15.5 L24.5 24.5 M24.5 15.5 L15.5 24.5" stroke="#8e2b2b" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+    <!-- ============ SHOP ============ -->
+    <section class="shop section" id="shop">
+      <div class="section__head">
+        <p class="eyebrow reveal"><span class="line"></span>The Shop<span class="line"></span></p>
+        <h2 class="h2 reveal">Pieces from the <span class="script">atelier</span></h2>
+      </div>
+      <div class="filters reveal" role="tablist" id="filters">
+        <button class="chip is-active" data-filter="all">All</button>
+        <button class="chip" data-filter="embroidery">Embroidery</button>
+        <button class="chip" data-filter="decor">Home Décor</button>
+        <button class="chip" data-filter="gifting">Gifting</button>
+        <button class="chip" data-filter="custom">Customised Gifts</button>
+      </div>
+      <div class="grid" id="grid"><!-- injected --></div>
+      <div class="shop__more">
+        <button class="btn btn--ghost" id="loadMore"><span>View more pieces</span></button>
+      </div>
+    </section>
+
+    <!-- ============ BESPOKE ============ -->
+    <section class="bespoke section" id="bespoke">
+      <div class="bespoke__inner">
+        <div class="bespoke__copy">
+          <p class="eyebrow eyebrow--left reveal"><span class="line"></span>Bespoke</p>
+          <h2 class="h2 reveal">Your names. Your date.<br/><span class="script">Our needle.</span></h2>
+          <p class="reveal">Most of our pieces can be personalised. Add the couple's names, the date you met or married, choose thread colours, and pick a delivery timeline that suits your occasion.</p>
+          <ul class="perks">
+            <li class="reveal"><i>I</i><div><b>Couple names & initials</b><span>Hand-lettered in your choice of script</span></div></li>
+            <li class="reveal"><i>II</i><div><b>Dates that matter</b><span>Weddings, anniversaries, birthdays, firsts</span></div></li>
+            <li class="reveal"><i>III</i><div><b>Delivery that fits</b><span>Standard, Express or Occasion-date delivery</span></div></li>
+          </ul>
+          <a href="#shop" class="btn btn--gold magnetic reveal" data-goto="custom"><span>Start personalising</span></a>
+        </div>
+        <div class="bespoke__preview reveal-mask">
+          <div class="live-card">
+            <p class="live-card__label">Live preview — type below</p>
+            <div class="live-card__art" id="liveArt"></div>
+            <div class="live-card__fields">
+              <input type="text" id="liveA" maxlength="14" value="Aarav" aria-label="First name"/>
+              <span class="amp script">&amp;</span>
+              <input type="text" id="liveB" maxlength="14" value="Meera" aria-label="Second name"/>
+              <input type="date" id="liveDate" value="2026-02-14" aria-label="Date"/>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="seam" aria-hidden="true"><svg class="seam__btn" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#b08d57"/><circle cx="20" cy="20" r="13" fill="none" stroke="#8a6a3a" stroke-width="1.2"/><circle cx="15.5" cy="15.5" r="2.3" fill="#5a3d28"/><circle cx="24.5" cy="15.5" r="2.3" fill="#5a3d28"/><circle cx="15.5" cy="24.5" r="2.3" fill="#5a3d28"/><circle cx="24.5" cy="24.5" r="2.3" fill="#5a3d28"/><path d="M15.5 15.5 L24.5 24.5 M24.5 15.5 L15.5 24.5" stroke="#8e2b2b" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+    <!-- ============ PROCESS ============ -->
+    <section class="process section" id="atelier">
+      <div class="section__head">
+        <p class="eyebrow reveal"><span class="line"></span>Inside the Atelier<span class="line"></span></p>
+        <h2 class="h2 reveal">How a piece <span class="script">comes to life</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="step__n">01</span><svg viewBox="0 0 64 64"><path class="draw-on" d="M10 54 L54 10 M48 10 h6 v6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="draw-on" cx="14" cy="50" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><h3>Sketch</h3><p>Your details are drawn by hand onto linen with a water-soluble pencil.</p></div>
+        <div class="step reveal" style="--d:.1s"><span class="step__n">02</span><svg viewBox="0 0 64 64"><circle class="draw-on" cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="draw-on" cx="32" cy="32" r="16" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/></svg><h3>Hoop</h3><p>Fabric is stretched drum-tight. Threads are chosen against daylight.</p></div>
+        <div class="step reveal" style="--d:.2s"><span class="step__n">03</span><svg viewBox="0 0 64 64" class="mini-machine"><path class="draw-on" d="M4 52 H60 M8 57 H56" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="draw-on" d="M44 52 V22 Q44 15 37 15 H17 Q12 15 12 20 V33 H21 V24 H37 Q38 24 38 26 V52" fill="none" stroke="currentColor" stroke-width="1.5"/><g class="mini-wheel"><circle cx="50" cy="27" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M50 20 V34 M43 27 H57" stroke="currentColor" stroke-width="1"/></g><g class="mini-needle"><path d="M16.5 33 V43" stroke="currentColor" stroke-width="1.6"/><path d="M16.5 43 V47" stroke="currentColor" stroke-width=".8"/></g><path class="mini-stitch" d="M2 49 H30" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/></svg><h3>Stitch</h3><p>Eight to forty hours of slow, careful needlework by a single artisan.</p></div>
+        <div class="step reveal" style="--d:.3s"><span class="step__n">04</span><svg viewBox="0 0 64 64"><rect class="draw-on" x="12" y="22" width="40" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="draw-on" d="M12 30 h40 M32 22 v30 M32 22 c -6 -10 -16 -6 -10 0 M32 22 c 6 -10 16 -6 10 0" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><h3>Wrap</h3><p>Pressed, signed, wrapped in tissue and sealed with wax — ready to be given.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="testi section">
+      <div class="testi__wrap">
+        <svg class="testi__quote" viewBox="0 0 60 48" aria-hidden="true"><path d="M0 48V28C0 12 8 2 24 0v8c-8 2-12 8-12 16h12v24H0zm36 0V28c0-16 8-26 24-28v8c-8 2-12 8-12 16h12v24H36z" fill="#b08d57" opacity=".35"/></svg>
+        <div class="testi__slides" id="testi">
+          <blockquote class="is-active"><p>We framed our wedding hoop above the bed. Guests always ask who made it — and I get to tell them the story.</p><cite>— Ritika & Kabir, Pune</cite></blockquote>
+          <blockquote><p>I ordered a name hoop for my mother's 60th with three days to spare. It arrived wrapped like a relic. She cried.</p><cite>— Sneha D., Bengaluru</cite></blockquote>
+          <blockquote><p>The cushion covers feel like something from an old haveli. The stitching on the back is as neat as the front.</p><cite>— Farah M., Delhi</cite></blockquote>
+        </div>
+        <div class="testi__dots" id="testiDots"><button class="is-active" aria-label="Testimonial 1"></button><button aria-label="Testimonial 2"></button><button aria-label="Testimonial 3"></button></div>
+      </div>
+    </section>
+
+    <div class="seam" aria-hidden="true"><svg class="seam__btn" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#b08d57"/><circle cx="20" cy="20" r="13" fill="none" stroke="#8a6a3a" stroke-width="1.2"/><circle cx="15.5" cy="15.5" r="2.3" fill="#5a3d28"/><circle cx="24.5" cy="15.5" r="2.3" fill="#5a3d28"/><circle cx="15.5" cy="24.5" r="2.3" fill="#5a3d28"/><circle cx="24.5" cy="24.5" r="2.3" fill="#5a3d28"/><path d="M15.5 15.5 L24.5 24.5 M24.5 15.5 L15.5 24.5" stroke="#8e2b2b" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+    <!-- ============ CTA ============ -->
+    <section class="final section">
+      <div class="final__card reveal">
+        <p class="script final__script">for the moments you want to keep</p>
+        <h2 class="h2">Let's stitch something <em>only you</em> could give.</h2>
+        <a href="#shop" class="btn btn--gold magnetic" data-goto="custom"><span>Design your gift</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div>
+        <a href="#top" class="logo logo--light"><span class="logo__mark">YK</span><span class="logo__text">House of YK<em>Art &amp; Craft</em></span></a>
+        <p class="footer__tag">Hand-embroidered heirlooms & personalised gifts. Made in India, by hand, with time.</p>
+      </div>
+      <div><h4>Shop</h4><a href="#shop" data-goto="embroidery">Embroidery</a><a href="#shop" data-goto="decor">Home Décor</a><a href="#shop" data-goto="gifting">Gifting</a><a href="#shop" data-goto="custom">Customised Gifts</a></div>
+      <div><h4>Atelier</h4><a href="#story">Our Story</a><a href="#atelier">Process</a><a href="#bespoke">Bespoke Orders</a><a href="#">Care Guide</a></div>
+      <div><h4>Letters from the studio</h4><form class="news" id="newsForm"><input type="email" placeholder="Your email" required aria-label="Email"/><button aria-label="Subscribe">→</button><span class="news__ok">Thank you — welcome to the circle.</span></form></div>
+    </div>
+    <div class="footer__big" aria-hidden="true">House of YK</div>
+    <div class="footer__bottom"><span>© 2026 House of YK · Demo website</span><span>Shipping · Returns · Privacy</span></div>
+  </footer>
+
+  <!-- ============ PRODUCT MODAL ============ -->
+  <div class="modal" id="pModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <button class="modal__x" data-close aria-label="Close">×</button>
+      <div class="pm">
+        <div class="pm__art" id="pmArt"></div>
+        <div class="pm__body">
+          <p class="pm__cat" id="pmCat"></p>
+          <h3 class="pm__title" id="pmTitle"></h3>
+          <p class="pm__price" id="pmPrice"></p>
+          <p class="pm__desc" id="pmDesc"></p>
+          <form id="pmForm" class="pm__form">
+            <div class="pm__custom" id="pmCustom">
+              <p class="form-label">Personalise it</p>
+              <div class="row2">
+                <label class="field"><span>Name one</span><input name="n1" maxlength="14" placeholder="e.g. Aarav"/></label>
+                <label class="field"><span>Name two</span><input name="n2" maxlength="14" placeholder="e.g. Meera"/></label>
+              </div>
+              <label class="field"><span>Special date</span><input type="date" name="date"/></label>
+              <label class="field"><span>Thread palette</span>
+                <div class="swatches" id="swatches">
+                  <label><input type="radio" name="thread" value="Rosewood" checked/><i style="--c:#8e2b2b"></i></label>
+                  <label><input type="radio" name="thread" value="Sage" /><i style="--c:#5f7d45"></i></label>
+                  <label><input type="radio" name="thread" value="Antique Gold" /><i style="--c:#b08d57"></i></label>
+                  <label><input type="radio" name="thread" value="Indigo" /><i style="--c:#2f3e6b"></i></label>
+                </div>
+              </label>
+            </div>
+            <p class="form-label">Delivery time</p>
+            <div class="delivery" id="delivery">
+              <label><input type="radio" name="ship" value="standard" checked/><span><b>Standard</b><em>7–10 days</em><strong>Free</strong></span></label>
+              <label><input type="radio" name="ship" value="express"/><span><b>Express</b><em>3–5 days</em><strong>+₹249</strong></span></label>
+              <label><input type="radio" name="ship" value="occasion"/><span><b>On a date</b><em>Pick a day</em><strong>+₹399</strong></span></label>
+            </div>
+            <label class="field" id="occasionField" hidden><span>Deliver on</span><input type="date" name="deliverOn"/></label>
+            <div class="pm__actions">
+              <div class="qty"><button type="button" data-q="-1" aria-label="Decrease">−</button><input name="qty" value="1" readonly aria-label="Quantity"/><button type="button" data-q="1" aria-label="Increase">+</button></div>
+              <button class="btn btn--gold btn--full" type="submit"><span>Add to cart — <b id="pmTotal"></b></span></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CART DRAWER ============ -->
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__backdrop" data-close-drawer></div>
+    <div class="drawer__panel" role="dialog" aria-label="Cart">
+      <div class="drawer__head"><h3>Your basket</h3><button class="modal__x" data-close-drawer aria-label="Close cart">×</button></div>
+      <div class="drawer__items" data-lenis-prevent id="cartItems"></div>
+      <div class="drawer__foot">
+        <div class="sum"><span>Subtotal</span><b id="cartSub">₹0</b></div>
+        <p class="muted small">Gift wrapping & wax seal included with every order.</p>
+        <button class="btn btn--gold btn--full" id="toCheckout"><span>Proceed to checkout</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ CHECKOUT ============ -->
+  <div class="modal checkout" id="coModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel co" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Checkout">
+      <button class="modal__x" data-close aria-label="Close">×</button>
+      <div class="co__steps"><span class="is-on">Details</span><i></i><span>Payment</span><i></i><span>Done</span></div>
+      <div class="co__body">
+        <!-- step 1 -->
+        <form class="co__pane is-on" id="coDetails">
+          <h3 class="co__h">Where shall we send it?</h3>
+          <div class="row2">
+            <label class="field"><span>Full name</span><input required name="name" autocomplete="name"/></label>
+            <label class="field"><span>Phone</span><input required name="phone" inputmode="tel" pattern="[0-9+ ]{10,14}" autocomplete="tel"/></label>
+          </div>
+          <label class="field"><span>Email</span><input required type="email" name="email" autocomplete="email"/></label>
+          <label class="field"><span>Address</span><input required name="addr" autocomplete="street-address"/></label>
+          <div class="row2">
+            <label class="field"><span>City</span><input required name="city" autocomplete="address-level2"/></label>
+            <label class="field"><span>PIN code</span><input required name="pin" inputmode="numeric" pattern="[0-9]{6}" autocomplete="postal-code"/></label>
+          </div>
+          <label class="field"><span>Gift note (optional)</span><textarea name="note" rows="2" placeholder="We'll hand-write it on a card"></textarea></label>
+          <div class="co__summary" id="coSummary1"></div>
+          <button class="btn btn--gold btn--full"><span>Continue to payment</span></button>
+        </form>
+        <!-- step 2 -->
+        <form class="co__pane" id="coPay">
+          <h3 class="co__h">Secure payment</h3>
+          <div class="paytabs">
+            <label><input type="radio" name="pm" value="upi" checked/><span>UPI</span></label>
+            <label><input type="radio" name="pm" value="card"/><span>Card</span></label>
+            <label><input type="radio" name="pm" value="nb"/><span>Netbanking</span></label>
+            <label><input type="radio" name="pm" value="cod"/><span>Cash on delivery</span></label>
+          </div>
+          <div class="paybox" data-pm="upi"><label class="field"><span>UPI ID</span><input name="upi" placeholder="yourname@bank"/></label><p class="muted small">You'll receive a collect request in your UPI app.</p></div>
+          <div class="paybox" data-pm="card" hidden>
+            <label class="field"><span>Card number</span><input name="card" inputmode="numeric" placeholder="4111 1111 1111 1111" maxlength="19" id="cardNum"/></label>
+            <div class="row2"><label class="field"><span>Expiry</span><input placeholder="MM/YY" maxlength="5"/></label><label class="field"><span>CVV</span><input placeholder="•••" maxlength="4" inputmode="numeric"/></label></div>
+          </div>
+          <div class="paybox" data-pm="nb" hidden><label class="field"><span>Choose bank</span><select><option>HDFC Bank</option><option>ICICI Bank</option><option>State Bank of India</option><option>Axis Bank</option><option>Kotak Mahindra</option></select></label></div>
+          <div class="paybox" data-pm="cod" hidden><p class="muted">Pay in cash or UPI when your parcel arrives. Available on orders under ₹10,000.</p></div>
+          <div class="co__summary" id="coSummary2"></div>
+          <p class="secure"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 10V7a6 6 0 0 1 12 0v3h1v12H5V10h1zm2 0h8V7a4 4 0 0 0-8 0v3z" fill="currentColor"/></svg> Demo gateway — no real payment is taken. Ready for Razorpay / Stripe / PayU integration.</p>
+          <div class="co__btns"><button type="button" class="btn btn--ghost" id="coBack"><span>Back</span></button><button class="btn btn--gold" id="payBtn"><span>Pay <b id="payAmt"></b></span></button></div>
+        </form>
+        <!-- step 3 -->
+        <div class="co__pane co__done" id="coDone">
+          <svg class="done-seal" viewBox="0 0 200 200">
+            <path d="M100 14c14 0 18 9 30 12s22-2 30 8 2 20 8 31 16 16 14 30-14 15-16 27 6 22-4 31-21 3-32 9-14 18-30 18-18-12-30-17-23 1-32-9 0-20-5-31-16-16-15-30 13-15 16-27-6-22 4-31 21-2 31-8S86 14 100 14z" fill="url(#sealGrad)"/>
+            <path class="done-tick" d="M70 102 l20 20 l42 -44" fill="none" stroke="#f3dfb5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 class="co__h">Your order is sealed.</h3>
+          <p>Order <b id="orderId"></b> has been placed. An artisan will begin stitching within 24 hours — we'll send progress photos to your email.</p>
+          <button class="btn btn--gold" data-close><span>Continue browsing</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
